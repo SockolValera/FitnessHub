@@ -1,0 +1,61 @@
+@page
+@model FitnessHubAPI.Pages.Instructors.CreateModel
+@{
+    ViewData["Title"] = "Add New Instructor";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Add New Instructor</h1>
+        <p>Register a new instructor</p>
+    </div>
+    <a href="/Instructors" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Instructor.FirstName">First Name *</label>
+                <input asp-for="Instructor.FirstName" class="form-control" required placeholder="John" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Instructor.LastName">Last Name *</label>
+                <input asp-for="Instructor.LastName" class="form-control" required placeholder="Smith" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Instructor.Email">Email Address *</label>
+                <input asp-for="Instructor.Email" type="email" class="form-control" required placeholder="instructor@example.com" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Instructor.Phone">Phone Number *</label>
+                <input asp-for="Instructor.Phone" class="form-control" required placeholder="+1234567890" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Instructor.Specialization">Specialization *</label>
+                <input asp-for="Instructor.Specialization" class="form-control" required placeholder="Strength Training" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Instructor.ExperienceYears">Experience (Years) *</label>
+                <input asp-for="Instructor.ExperienceYears" type="number" class="form-control" required min="0" max="50" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Create Instructor</button>
+            <a href="/Instructors" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+

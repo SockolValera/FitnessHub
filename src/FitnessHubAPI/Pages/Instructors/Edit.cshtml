@@ -1,0 +1,77 @@
+@page
+@model FitnessHubAPI.Pages.Instructors.EditModel
+@{
+    ViewData["Title"] = "Edit Instructor";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Instructor</h1>
+        <p>Update instructor information</p>
+    </div>
+    <a href="/Instructors" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.CurrentInstructor != null)
+{
+    <div class="card">
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.CurrentInstructor.Id" />
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Instructor.FirstName">First Name</label>
+                    <input asp-for="Instructor.FirstName" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Instructor.LastName">Last Name</label>
+                    <input asp-for="Instructor.LastName" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Instructor.Email">Email Address</label>
+                    <input asp-for="Instructor.Email" type="email" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Instructor.Phone">Phone Number</label>
+                    <input asp-for="Instructor.Phone" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Instructor.Specialization">Specialization</label>
+                    <input asp-for="Instructor.Specialization" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Instructor.ExperienceYears">Experience (Years)</label>
+                    <input asp-for="Instructor.ExperienceYears" type="number" class="form-control" min="0" max="50" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Instructor.IsActive">Status</label>
+                    <select asp-for="Instructor.IsActive" class="form-control">
+                        <option value="">Keep current</option>
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a href="/Instructors" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+}
+

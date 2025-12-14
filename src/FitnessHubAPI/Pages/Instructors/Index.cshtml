@@ -1,0 +1,87 @@
+@page "/Instructors"
+@model FitnessHubAPI.Pages.Instructors.IndexModel
+@{
+    ViewData["Title"] = "Instructors";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Instructors</h1>
+        <p>Manage instructor profiles and specializations</p>
+    </div>
+    <a href="/Instructors/Create" class="btn btn-success">+ Add New Instructor</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.Instructors.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Specialization</th>
+                    <th>Experience</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var instructor in Model.Instructors)
+                {
+                    <tr>
+                        <td>@instructor.Id</td>
+                        <td><strong>@instructor.FirstName</strong></td>
+                        <td>@instructor.LastName</td>
+                        <td>@instructor.Email</td>
+                        <td>@instructor.Specialization</td>
+                        <td>@instructor.ExperienceYears years</td>
+                        <td>
+                            @if (instructor.IsActive)
+                            {
+                                <span class="badge badge-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Instructors/Edit?id=@instructor.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@instructor.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete instructor @instructor.FirstName @instructor.LastName?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">💪</div>
+        <h3>No Instructors Found</h3>
+        <p>Add your first instructor to get started</p>
+        <a href="/Instructors/Create" class="btn btn-primary">Add Instructor</a>
+    </div>
+}
+

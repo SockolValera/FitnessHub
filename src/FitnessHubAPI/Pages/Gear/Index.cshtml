@@ -1,0 +1,92 @@
+@page "/Gear"
+@model FitnessHubAPI.Pages.Gear.IndexModel
+@{
+    ViewData["Title"] = "Gear";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Gear</h1>
+        <p>Manage gym equipment and track maintenance</p>
+    </div>
+    <a href="/Gear/Create" class="btn btn-success">+ Add New Gear</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.GearList.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Brand</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var gear in Model.GearList)
+                {
+                    <tr>
+                        <td>@gear.Id</td>
+                        <td><strong>@gear.Name</strong></td>
+                        <td>@gear.GearType</td>
+                        <td>@gear.Brand</td>
+                        <td>
+                            @switch (gear.Status)
+                            {
+                                case FitnessHubAPI.Models.GearStatus.Available:
+                                    <span class="badge badge-success">Available</span>
+                                    break;
+                                case FitnessHubAPI.Models.GearStatus.InUse:
+                                    <span class="badge badge-warning">In Use</span>
+                                    break;
+                                case FitnessHubAPI.Models.GearStatus.Maintenance:
+                                    <span class="badge badge-info">Maintenance</span>
+                                    break;
+                                case FitnessHubAPI.Models.GearStatus.OutOfOrder:
+                                    <span class="badge badge-danger">Out of Order</span>
+                                    break;
+                            }
+                        </td>
+                        <td>@gear.Location</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Gear/Edit?id=@gear.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@gear.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete gear @gear.Name?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">🏋️</div>
+        <h3>No Gear Found</h3>
+        <p>Add your first piece of equipment</p>
+        <a href="/Gear/Create" class="btn btn-primary">Add Gear</a>
+    </div>
+}
+

@@ -1,0 +1,66 @@
+@page
+@model FitnessHubAPI.Pages.Sessions.CreateModel
+@{
+    ViewData["Title"] = "Schedule New Session";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Schedule New Session</h1>
+        <p>Create a new training session</p>
+    </div>
+    <a href="/Sessions" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Session.ClientId">Client ID *</label>
+                <input asp-for="Session.ClientId" type="number" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label asp-for="Session.InstructorId">Instructor ID (Optional)</label>
+                <input asp-for="Session.InstructorId" type="number" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Session.SessionDate">Session Date *</label>
+                <input asp-for="Session.SessionDate" type="date" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label asp-for="Session.StartTime">Start Time *</label>
+                <input asp-for="Session.StartTime" type="time" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Session.DurationMinutes">Duration (Minutes) *</label>
+                <input asp-for="Session.DurationMinutes" type="number" class="form-control" required min="15" max="180" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Session.SessionType">Session Type *</label>
+                <input asp-for="Session.SessionType" class="form-control" required placeholder="Cardio, Strength, etc." />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Session.Notes">Notes</label>
+            <textarea asp-for="Session.Notes" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Schedule Session</button>
+            <a href="/Sessions" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+

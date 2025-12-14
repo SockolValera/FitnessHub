@@ -1,0 +1,72 @@
+@page
+@model FitnessHubAPI.Pages.Clients.CreateModel
+@{
+    ViewData["Title"] = "Add New Client";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Add New Client</h1>
+        <p>Register a new gym client</p>
+    </div>
+    <a href="/Clients" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Client.FirstName">First Name *</label>
+                <input asp-for="Client.FirstName" class="form-control" required placeholder="John" />
+                <span asp-validation-for="Client.FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Client.LastName">Last Name *</label>
+                <input asp-for="Client.LastName" class="form-control" required placeholder="Doe" />
+                <span asp-validation-for="Client.LastName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Client.Email">Email Address *</label>
+                <input asp-for="Client.Email" type="email" class="form-control" required placeholder="john.doe@example.com" />
+                <span asp-validation-for="Client.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Client.Phone">Phone Number *</label>
+                <input asp-for="Client.Phone" class="form-control" required placeholder="+1234567890" />
+                <span asp-validation-for="Client.Phone" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Client.DateOfBirth">Date of Birth *</label>
+                <input asp-for="Client.DateOfBirth" type="date" class="form-control" required />
+                <span asp-validation-for="Client.DateOfBirth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Client.MembershipType">Membership Type *</label>
+                <select asp-for="Client.MembershipType" class="form-control" required>
+                    <option value="">Select membership type</option>
+                    <option value="Basic">Basic</option>
+                    <option value="Premium">Premium</option>
+                    <option value="VIP">VIP</option>
+                </select>
+                <span asp-validation-for="Client.MembershipType" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Create Client</button>
+            <a href="/Clients" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+

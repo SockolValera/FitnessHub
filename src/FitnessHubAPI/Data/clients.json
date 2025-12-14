@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "firstName": "Success",
+    "lastName": "Test",
+    "email": "success_test_1765747252@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:20:56.0164353+02:00",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test_1765747306@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:21:49.5226191+02:00",
+    "isActive": true
+  },
+  {
+    "id": 3,
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test_1765747890@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:31:33.8911448+02:00",
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test_1765747993@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:33:17.0005657+02:00",
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test_1765748049@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:34:12.4175453+02:00",
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test_1765748434@example.com",
+    "phone": "\u002B1234567890",
+    "dateOfBirth": "0101-09-19T00:00:00",
+    "membershipType": "Basic",
+    "joinDate": "2025-12-14T23:40:38.0688594+02:00",
+    "isActive": true
+  }
+]

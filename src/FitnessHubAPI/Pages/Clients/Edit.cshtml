@@ -1,0 +1,79 @@
+@page
+@model FitnessHubAPI.Pages.Clients.EditModel
+@{
+    ViewData["Title"] = "Edit Client";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Client</h1>
+        <p>Update client information</p>
+    </div>
+    <a href="/Clients" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.CurrentClient != null)
+{
+    <div class="card">
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.CurrentClient.Id" />
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Client.FirstName">First Name</label>
+                    <input asp-for="Client.FirstName" class="form-control" />
+                    <span asp-validation-for="Client.FirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Client.LastName">Last Name</label>
+                    <input asp-for="Client.LastName" class="form-control" />
+                    <span asp-validation-for="Client.LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Client.Email">Email Address</label>
+                    <input asp-for="Client.Email" type="email" class="form-control" />
+                    <span asp-validation-for="Client.Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Client.Phone">Phone Number</label>
+                    <input asp-for="Client.Phone" class="form-control" />
+                    <span asp-validation-for="Client.Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Client.MembershipType">Membership Type</label>
+                    <select asp-for="Client.MembershipType" class="form-control">
+                        <option value="">Keep current</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Premium">Premium</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Client.IsActive">Status</label>
+                    <select asp-for="Client.IsActive" class="form-control">
+                        <option value="">Keep current</option>
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a href="/Clients" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+}
+

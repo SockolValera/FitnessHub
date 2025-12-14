@@ -1,0 +1,72 @@
+@page
+@model FitnessHubAPI.Pages.Gear.EditModel
+@{
+    ViewData["Title"] = "Edit Gear";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Gear</h1>
+        <p>Update equipment information</p>
+    </div>
+    <a href="/Gear" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.CurrentGear != null)
+{
+    <div class="card">
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.CurrentGear.Id" />
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Gear.Name">Name</label>
+                    <input asp-for="Gear.Name" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Gear.GearType">Type</label>
+                    <input asp-for="Gear.GearType" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Gear.Brand">Brand</label>
+                    <input asp-for="Gear.Brand" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Gear.Status">Status</label>
+                    <select asp-for="Gear.Status" class="form-control">
+                        <option value="">Keep current</option>
+                        <option value="Available">Available</option>
+                        <option value="InUse">In Use</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="OutOfOrder">Out of Order</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Gear.Location">Location</label>
+                    <input asp-for="Gear.Location" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Gear.LastMaintenanceDate">Last Maintenance Date</label>
+                    <input asp-for="Gear.LastMaintenanceDate" type="date" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a href="/Gear" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+}
+

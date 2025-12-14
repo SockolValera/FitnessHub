@@ -1,0 +1,78 @@
+@page "/Sessions"
+@model FitnessHubAPI.Pages.Sessions.IndexModel
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Sessions</h1>
+        <p>Schedule and manage training sessions</p>
+    </div>
+    <a href="/Sessions/Create" class="btn btn-success">+ Schedule New Session</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.Sessions.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client ID</th>
+                    <th>Instructor ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Duration</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var session in Model.Sessions)
+                {
+                    <tr>
+                        <td>@session.Id</td>
+                        <td>@session.ClientId</td>
+                        <td>@(session.InstructorId?.ToString() ?? "-")</td>
+                        <td>@session.SessionDate.ToString("MMM dd, yyyy")</td>
+                        <td>@session.StartTime</td>
+                        <td>@session.DurationMinutes min</td>
+                        <td>@session.SessionType</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Sessions/Edit?id=@session.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@session.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete session #@session.Id?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">📅</div>
+        <h3>No Sessions Found</h3>
+        <p>Schedule your first training session</p>
+        <a href="/Sessions/Create" class="btn btn-primary">Schedule Session</a>
+    </div>
+}
+

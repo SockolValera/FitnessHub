@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-7.4.3, pluggy-1.5.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.1', 'Platform': 'Windows-10-10.0.19045-SP0', 'Packages': {'pytest': '7.4.3', 'pluggy': '1.5.0'}, 'Plugins': {'anyio': '3.7.1', 'langsmith': '0.4.8', 'html': '4.1.1', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-1.8'}
+rootdir: F:\__Project\_2025\_12\KrisCursorProject\Gym\newProject\selenium_tests
+configfile: pytest.ini
+plugins: anyio-3.7.1, langsmith-0.4.8, html-4.1.1, metadata-3.1.1
+collecting ... collected 10 items
+
+test_selected.py::TestSelected::test_01_dashboard_loads Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_02_navigation_to_clients Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_03_clients_page_has_add_button Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_04_create_client_form_loads Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_05_create_client_positive Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_06_back_button_works Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_07_navigation_gear_page Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_08_negative_empty_fields_validation Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_09_negative_invalid_email_validation Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+test_selected.py::TestSelected::test_10_bug_antiforgery_token_disabled Используется ChromeDriver из конфига: F:\__Project\soft\chrome_driver\chromedriver-win64\chromedriver.exe
+PASSED
+
+- Generated html report: file:///F:/__Project/_2025/_12/KrisCursorProject/Gym/newProject/selenium_tests/report.html -
+======================== 10 passed in 78.98s (0:01:18) ========================
